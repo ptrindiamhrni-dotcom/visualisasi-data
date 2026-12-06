@@ -309,43 +309,6 @@ h1, h2, h3, h4 {{ font-family: 'Plus Jakarta Sans', sans-serif !important; lette
 .block-container {{ container-type: inline-size; container-name: main; }}
 @media (max-width: 1000px) {{ .block-container {{ padding-left: 1.2rem; padding-right: 1.2rem; }} }}
 @media (max-width: 640px) {{ .block-container {{ padding: 3.2rem .8rem 2rem; }} }}
-/* Responsif: tablet dan ponsel. Grafik tidak diubah, hanya susunan kartu dan ukuran teks. */
-@container (max-width: 720px) {{
-  [data-testid="stHorizontalBlock"]:has(.chead) {{ flex-wrap: wrap !important; }}
-  [data-testid="stHorizontalBlock"]:has(.chead) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.chead) > [data-testid="column"] {{ flex: 1 1 100% !important; min-width: 100% !important; width: 100% !important; }}
-}}
-@container (max-width: 900px) {{
-  [data-testid="stHorizontalBlock"]:has(.stat), [data-testid="stHorizontalBlock"]:has(.kpi), [data-testid="stHorizontalBlock"]:has(.hl), [data-testid="stHorizontalBlock"]:has(.tb-anchor) {{ flex-wrap: wrap !important; gap: 12px !important; row-gap: 12px !important; }}
-  [data-testid="stHorizontalBlock"]:has(.stat) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.stat) > [data-testid="column"],
-  [data-testid="stHorizontalBlock"]:has(.kpi) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.kpi) > [data-testid="column"],
-  [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="column"],
-  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.tb-anchor) > [data-testid="column"] {{ flex: 1 1 calc(50% - 12px) !important; min-width: calc(50% - 12px) !important; width: auto !important; }}
-  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :last-child {{ flex: 1 1 100% !important; min-width: 100% !important; }}
-  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :nth-child(1) {{ flex: 1 1 100% !important; min-width: 100% !important; }}
-}}
-@container (max-width: 600px) {{
-  .stat {{ min-height: 112px; padding: 14px 16px; border-radius: 16px; }}
-  .stat .top {{ font-size: 12.5px; }}
-  .stat .ico {{ display: none; }}
-  .stat .vrow {{ flex-direction: column; align-items: flex-start !important; justify-content: flex-start; gap: 6px; margin-top: 8px; }}
-  .stat .val {{ font-size: 26px; }}
-  .stat .val small {{ font-size: 12px; }}
-  .stat .chip {{ font-size: 11px; padding: 2px 8px; }}
-  .stat .nt {{ font-size: 11.5px; }}
-}}
-@container (max-width: 520px) {{
-  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :nth-child(1) {{ flex: 1 1 100% !important; min-width: 100% !important; }}
-  [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="column"] {{ flex: 1 1 100% !important; min-width: 100% !important; }}
-  .pill {{ overflow: hidden; text-overflow: ellipsis; }}
-  .ptitle {{ font-size: 22px; }}
-  .kpi {{ padding: 12px 14px; }}
-  .kpi .v {{ font-size: 21px; }}
-  [data-testid="stPlotlyChart"] {{ padding: 6px 0 0; border-radius: 16px; }}
-  .js-plotly-plot .textpoint text {{ font-size: 8.5px !important; }}
-  .js-plotly-plot .xtick text, .js-plotly-plot .ytick text {{ font-size: 9px !important; }}
-  .js-plotly-plot .g-xtitle text, .js-plotly-plot .g-ytitle text {{ font-size: 10.5px !important; }}
-  .profile, .hl {{ padding: 14px 16px; }}
-}}
 [data-testid="stSelectbox"] label p, [data-testid="stMultiSelect"] label p {{ color: {FAINT}; font-size: 12.5px; }}
 span[data-baseweb="tag"] {{ background: {HOT}; color: {INK}; }}
 .stDownloadButton {{ display: flex; }}
@@ -399,6 +362,45 @@ span[data-baseweb="tag"] {{ background: {HOT}; color: {INK}; }}
 .profile .hint {{ color: {FAINT}; font-size: 13px; }}
 .card-note {{ background: linear-gradient(165deg, #131b1f, #0d1316); border: 1px solid {LINE}; border-radius: 16px; padding: 14px 18px; margin: 8px 0; }}
 .card-note b {{ color: {INK}; }}
+/* Responsif: tablet dan ponsel. Grafik tidak diubah, hanya susunan kartu dan ukuran teks. */
+@container (max-width: 720px) {{
+  [data-testid="stHorizontalBlock"]:has(.chead) {{ flex-wrap: wrap !important; }}
+  [data-testid="stHorizontalBlock"]:has(.chead) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.chead) > [data-testid="column"] {{ flex: 1 1 100% !important; min-width: 100% !important; width: 100% !important; }}
+}}
+@container (max-width: 900px) {{
+  [data-testid="stHorizontalBlock"]:has(.stat), [data-testid="stHorizontalBlock"]:has(.kpi), [data-testid="stHorizontalBlock"]:has(.hl), [data-testid="stHorizontalBlock"]:has(.tb-anchor) {{ flex-wrap: wrap !important; gap: 12px !important; row-gap: 12px !important; }}
+  [data-testid="stHorizontalBlock"]:has(.stat) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.stat) > [data-testid="column"],
+  [data-testid="stHorizontalBlock"]:has(.kpi) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.kpi) > [data-testid="column"],
+  [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="column"],
+  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.tb-anchor) > [data-testid="column"] {{ flex: 1 1 calc(50% - 6px) !important; min-width: 0 !important; max-width: calc(50% - 6px) !important; width: auto !important; box-sizing: border-box; }}
+  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :last-child, [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :nth-child(1) {{ flex: 1 1 100% !important; min-width: 100% !important; max-width: 100% !important; }}
+  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :nth-child(1) {{ padding-bottom: 1rem; }}
+  [data-testid="stHorizontalBlock"]:has(.tb-anchor) [data-testid="stPopover"], [data-testid="stHorizontalBlock"]:has(.tb-anchor) [data-testid="stPopover"] > div {{ width: 100% !important; max-width: 100% !important; }}
+  [data-testid="stHorizontalBlock"]:has(.tb-anchor) [data-testid="stPopover"] > div > button {{ width: 100% !important; max-width: 100% !important; overflow: hidden; padding: 0 14px; }}
+}}
+@container (max-width: 600px) {{
+  .stat {{ min-height: 112px; padding: 14px 16px; border-radius: 16px; }}
+  .stat .top {{ font-size: 12.5px; }}
+  .stat .ico {{ display: none; }}
+  .stat .vrow {{ flex-direction: column; align-items: flex-start !important; justify-content: flex-start; gap: 6px; margin-top: 8px; }}
+  .stat .val {{ font-size: 26px; }}
+  .stat .val small {{ font-size: 12px; }}
+  .stat .chip {{ font-size: 11px; padding: 2px 8px; }}
+  .stat .nt {{ font-size: 11.5px; }}
+}}
+@container (max-width: 520px) {{
+  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :nth-child(1) {{ flex: 1 1 100% !important; min-width: 100% !important; }}
+  [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="column"] {{ flex: 1 1 100% !important; min-width: 100% !important; }}
+  .pill {{ overflow: hidden; text-overflow: ellipsis; }}
+  .ptitle {{ font-size: 22px; }}
+  .kpi {{ padding: 12px 14px; }}
+  .kpi .v {{ font-size: 21px; }}
+  [data-testid="stPlotlyChart"] {{ padding: 6px 0 0; border-radius: 16px; }}
+  .js-plotly-plot .textpoint text {{ font-size: 8.5px !important; }}
+  .js-plotly-plot .xtick text, .js-plotly-plot .ytick text {{ font-size: 9px !important; }}
+  .js-plotly-plot .g-xtitle text, .js-plotly-plot .g-ytitle text {{ font-size: 10.5px !important; }}
+  .profile, .hl {{ padding: 14px 16px; }}
+}}
 </style>
         """,
         unsafe_allow_html=True,

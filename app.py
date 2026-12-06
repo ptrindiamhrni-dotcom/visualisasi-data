@@ -13,10 +13,19 @@ import plotly.graph_objects as go
 import streamlit as st
 from scipy import stats
 
-ROOT = Path(__file__).resolve().parents[1]
-CLEAN_FILE = ROOT / "Data Bersih" / "StudentsPerformance_Bersih.csv"
-RAW_FILE = ROOT / "Data Mentah" / "StudentsPerformance.csv"
-PANEL_FILE = ROOT / "Grafik" / "Panel_Ringkasan.png"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+
+def find_file(*options: Path) -> Path:
+    """Cari file di struktur proyek asli, atau di folder yang sama dengan app.py (repo datar)."""
+    for option in options:
+        if option.exists():
+            return option
+    return options[0]
+
+CLEAN_FILE = find_file(ROOT / "Data Bersih" / "StudentsPerformance_Bersih.csv", HERE / "Data Bersih" / "StudentsPerformance_Bersih.csv", HERE / "StudentsPerformance_Bersih.csv")
+RAW_FILE = find_file(ROOT / "Data Mentah" / "StudentsPerformance.csv", HERE / "Data Mentah" / "StudentsPerformance.csv", HERE / "StudentsPerformance.csv")
+PANEL_FILE = find_file(ROOT / "Grafik" / "Panel_Ringkasan.png", HERE / "Grafik" / "Panel_Ringkasan.png", HERE / "Panel_Ringkasan.png")
 
 REQUIRED_COLUMNS = [
     "gender",

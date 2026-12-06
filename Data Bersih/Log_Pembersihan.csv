@@ -1,0 +1,12 @@
+﻿Pemeriksaan,Hasil,Satuan / Keterangan
+Jumlah baris awal,1000,baris
+Jumlah kolom awal,8,kolom pada file sumber
+Kolom yang dipakai,8,kolom analisis
+Missing value awal,0,sel kosong
+Baris duplikat identik,0,baris
+Perubahan spasi kategori,0,sel dirapikan
+Nilai numerik gagal dikonversi,0,sel
+Baris dengan nilai di luar 0-100,0,baris
+Baris dengan kolom wajib kosong,0,baris setelah konversi
+Jumlah baris akhir,1000,baris
+Jumlah kolom akhir,8,kolom

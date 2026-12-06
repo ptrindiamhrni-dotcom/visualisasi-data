@@ -16,12 +16,14 @@ from scipy import stats
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
+
 def find_file(*options: Path) -> Path:
     """Cari file di struktur proyek asli, atau di folder yang sama dengan app.py (repo datar)."""
     for option in options:
         if option.exists():
             return option
     return options[0]
+
 
 CLEAN_FILE = find_file(ROOT / "Data Bersih" / "StudentsPerformance_Bersih.csv", HERE / "Data Bersih" / "StudentsPerformance_Bersih.csv", HERE / "StudentsPerformance_Bersih.csv")
 RAW_FILE = find_file(ROOT / "Data Mentah" / "StudentsPerformance.csv", HERE / "Data Mentah" / "StudentsPerformance.csv", HERE / "StudentsPerformance.csv")

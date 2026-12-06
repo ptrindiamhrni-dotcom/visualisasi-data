@@ -380,6 +380,9 @@ span[data-baseweb="tag"] {{ background: {HOT}; color: {INK}; }}
   [data-testid="stHorizontalBlock"]:has(.tb-anchor) [data-testid="stPopover"], [data-testid="stHorizontalBlock"]:has(.tb-anchor) [data-testid="stPopover"] > div {{ width: 100% !important; max-width: 100% !important; }}
   [data-testid="stHorizontalBlock"]:has(.tb-anchor) [data-testid="stPopover"] > div > button {{ width: 100% !important; max-width: 100% !important; overflow: hidden; padding: 0 14px; }}
 }}
+@container (max-width: 900px) {{
+  [data-testid="stHorizontalBlock"]:has(.stat), [data-testid="stHorizontalBlock"]:has(.kpi), [data-testid="stHorizontalBlock"]:has(.hl) {{ row-gap: 28px !important; }}
+}}
 @container (max-width: 600px) {{
   .stat {{ min-height: 112px; padding: 14px 16px; border-radius: 16px; }}
   .stat .top {{ font-size: 12.5px; }}
@@ -391,6 +394,8 @@ span[data-baseweb="tag"] {{ background: {HOT}; color: {INK}; }}
   .stat .nt {{ font-size: 11.5px; }}
 }}
 @container (max-width: 520px) {{
+  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > [data-testid="stColumn"]:nth-child(n), [data-testid="stHorizontalBlock"]:has(.tb-anchor) > [data-testid="column"]:nth-child(n) {{ flex: 1 1 100% !important; min-width: 100% !important; max-width: 100% !important; }}
+  [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :nth-child(2), [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :nth-child(3) {{ flex: 1 1 100% !important; max-width: 100% !important; min-width: 100% !important; }}
   [data-testid="stHorizontalBlock"]:has(.tb-anchor) > :nth-child(1) {{ flex: 1 1 100% !important; min-width: 100% !important; }}
   [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="stColumn"], [data-testid="stHorizontalBlock"]:has(.hl) > [data-testid="column"] {{ flex: 1 1 100% !important; min-width: 100% !important; }}
   .pill {{ overflow: hidden; text-overflow: ellipsis; }}
@@ -403,6 +408,7 @@ span[data-baseweb="tag"] {{ background: {HOT}; color: {INK}; }}
   .js-plotly-plot .g-xtitle text, .js-plotly-plot .g-ytitle text {{ font-size: 10.5px !important; }}
   .profile, .hl {{ padding: 14px 16px; }}
 }}
+[data-testid="stHorizontalBlock"]:has(.tb-anchor) [data-testid="InputInstructions"] {{ display: none !important; }}
 </style>
         """,
         unsafe_allow_html=True,
